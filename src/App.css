@@ -1268,8 +1268,10 @@
   }
 
   .hero-visual {
+    width: 100%;
     min-height: 0;
-    height: min(108vw, 490px);
+    height: auto;
+    aspect-ratio: 3 / 2;
   }
 
   .hero-visual > img {
