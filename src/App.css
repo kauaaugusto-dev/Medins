@@ -139,7 +139,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 86px clamp(36px, 6.2vw, 92px) 76px max(32px, calc((100vw - 1180px) / 2));
+  padding: 86px clamp(36px, 6.2vw, 92px) 76px clamp(36px, 6.2vw, 92px);
 }
 
 .eyebrow {
