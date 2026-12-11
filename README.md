@@ -1,6 +1,6 @@
-# Medins | Corretora de Seguros
+# Aurora Seguros
 
-Site institucional responsivo da Medins, desenvolvido com React, TypeScript e Vite.
+Site institucional da Aurora Corretora de Seguros, desenvolvido com React, TypeScript e Vite.
 
 ## Executar localmente
 
@@ -16,9 +16,7 @@ npm run lint
 npm run build
 ```
 
-## Conteúdo e contato
+## Formulário
 
-As modalidades exibidas foram conferidas no perfil público oficial da Medins no Instagram. O site
-não publica telefone, WhatsApp, e-mail ou endereço porque essas informações não estavam disponíveis
-na referência consultada. O formulário valida os campos e prepara uma mensagem para o visitante
-copiar e enviar pelo Instagram; não envia nem armazena dados.
+O formulário é demonstrativo: valida os campos e prepara uma prévia de mensagem para copiar, sem
+enviar ou armazenar dados.

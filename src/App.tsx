@@ -17,7 +17,6 @@ import {
 } from 'lucide-react'
 import './App.css'
 
-const instagramUrl = 'https://www.instagram.com/medinscorretoradeseguros/'
 const copyrightYear = new Date().getFullYear()
 
 const navigation = [
@@ -45,7 +44,7 @@ const serviceGroups: ServiceGroup[] = [
     title: 'Para a sua vida',
     description: 'Proteção para os caminhos, a casa e as pessoas que fazem parte da sua história.',
     services: [
-      { name: 'Auto', description: 'Converse com a Medins sobre proteção para o seu veículo.', icon: CarFront },
+      { name: 'Auto', description: 'Converse sobre proteção para o seu veículo.', icon: CarFront },
       { name: 'Residencial', description: 'Conheça possibilidades para proteger o seu lar.', icon: House },
       { name: 'Vida', description: 'Entenda opções de proteção para você e sua família.', icon: Heart },
     ],
@@ -88,7 +87,7 @@ const benefits = [
 ]
 
 const steps = [
-  { number: '01', title: 'Converse com a Medins', description: 'Conte o que você gostaria de proteger ou planejar.' },
+  { number: '01', title: 'Conte o que procura', description: 'Conte o que você gostaria de proteger ou planejar.' },
   { number: '02', title: 'Compartilhe suas necessidades', description: 'Cada contexto ajuda a direcionar a conversa.' },
   { number: '03', title: 'Receba orientação', description: 'Conheça as possibilidades e esclareça suas dúvidas.' },
   { number: '04', title: 'Avalie com tranquilidade', description: 'Siga com a alternativa que fizer sentido para você.' },
@@ -161,14 +160,14 @@ function App() {
 
     const phoneDigits = form.phone.replace(/\D/g, '')
     if (phoneDigits.length < 10 || phoneDigits.length > 13) {
-      setPhoneError('Informe um telefone com DDD para que a Medins possa identificar seu contato.')
+      setPhoneError('Informe um telefone com DDD válido.')
       return
     }
 
     setPhoneError('')
     setPreparedMessage(
       [
-        'Olá, Medins! Gostaria de conversar sobre uma solução de seguro.',
+        'Olá! Gostaria de conversar sobre uma solução de seguro.',
         '',
         `Nome: ${form.name.trim()}`,
         `Telefone: ${form.phone.trim()}`,
@@ -182,7 +181,7 @@ function App() {
   const copyMessage = async () => {
     try {
       await navigator.clipboard.writeText(preparedMessage)
-      setCopyFeedback('Mensagem copiada. Abra o Instagram oficial e cole o texto na conversa.')
+      setCopyFeedback('Mensagem de demonstração copiada.')
     } catch {
       setCopyFeedback('Não foi possível copiar automaticamente. Selecione e copie o texto acima.')
     }
@@ -194,8 +193,9 @@ function App() {
 
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#inicio" aria-label="Medins Corretora de Seguros — início">
-            <img src="/medins-logo.jpg" alt="Medins Corretora de Seguros" width="64" height="64" />
+          <a className="brand" href="#inicio" aria-label="Aurora Seguros — início">
+            <span className="brand-symbol" aria-hidden="true"><ShieldCheck size={25} strokeWidth={1.5} /></span>
+            <span className="brand-wordmark">Aurora<small>Corretora de seguros</small></span>
           </a>
 
           <button
@@ -232,15 +232,15 @@ function App() {
             <p className="eyebrow"><span className="eyebrow-mark" /> Corretora de seguros</p>
             <h1>Proteção para o que realmente <em>importa.</em></h1>
             <p className="hero-description">
-              Conte com a Medins para encontrar soluções em seguros que acompanham suas necessidades
+              Conte com a Aurora para encontrar soluções em seguros que acompanham suas necessidades
               e protegem o seu futuro.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#solucoes">
                 Encontre o seguro ideal <ArrowRight size={16} strokeWidth={1.7} />
               </a>
-              <a className="text-link" href={instagramUrl} target="_blank" rel="noreferrer">
-                Fale com um especialista <ArrowUpRight size={15} strokeWidth={1.7} />
+              <a className="text-link" href="#contato">
+                Fale com um especialista <ArrowRight size={15} strokeWidth={1.7} />
               </a>
             </div>
             <div className="hero-footnote">
@@ -258,7 +258,7 @@ function App() {
             />
             <div className="hero-image-shade" />
             <p className="image-caption">Cuidar do que importa começa com uma conversa.</p>
-            <span className="image-index">MEDINS — SEGUROS</span>
+            <span className="image-index">AURORA — SEGUROS</span>
           </div>
         </section>
 
@@ -281,10 +281,10 @@ function App() {
             <span className="about-image-label">Uma escolha bem orientada faz diferença.</span>
           </div>
           <div className="about-copy" data-reveal>
-            <p className="eyebrow"><span className="eyebrow-mark" /> Sobre a Medins</p>
+            <p className="eyebrow"><span className="eyebrow-mark" /> Sobre a Aurora</p>
             <h2>Mais do que seguros, relações de <em>confiança.</em></h2>
             <p>
-              Cada pessoa, família ou negócio tem uma história e prioridades próprias. A Medins
+              Cada pessoa, família ou negócio tem uma história e prioridades próprias. A Aurora
               aproxima você de possibilidades de proteção com uma conversa clara e atenta ao que
               realmente precisa.
             </p>
@@ -306,7 +306,7 @@ function App() {
                 <h2>Proteção para diferentes momentos da <em>vida.</em></h2>
               </div>
               <p>
-                Estas são as modalidades apresentadas nos canais da Medins. Converse com a equipe
+                Conheça algumas possibilidades para diferentes momentos da vida. Converse com a equipe
                 para entender disponibilidade, condições e o que pode fazer sentido para você.
               </p>
             </div>
@@ -354,8 +354,8 @@ function App() {
 
         <section className="difference-section section-shell" id="diferenciais">
           <div className="difference-intro" data-reveal>
-            <p className="eyebrow"><span className="eyebrow-mark" /> O jeito Medins</p>
-            <h2>Por que contar com a <em>Medins?</em></h2>
+            <p className="eyebrow"><span className="eyebrow-mark" /> O jeito Aurora</p>
+            <h2>Por que contar com a <em>Aurora?</em></h2>
             <p>
               Escolher proteção pode gerar dúvidas. Uma boa orientação ajuda a transformar perguntas
               em decisões mais claras.
@@ -405,14 +405,14 @@ function App() {
             <p className="eyebrow eyebrow-light"><span className="eyebrow-mark" /> O próximo passo começa aqui</p>
             <h2>Proteja seu presente.<br />Planeje seu <em>futuro.</em></h2>
             <p>
-              Cada pessoa e cada negócio possuem necessidades diferentes. Converse com a Medins e
+              Cada pessoa e cada negócio possuem necessidades diferentes. Converse com a Aurora e
               descubra as possibilidades de proteção para você.
             </p>
             <a className="button button-gold" href="#contato">
-              Falar com a Medins <ArrowRight size={16} strokeWidth={1.7} />
+              Falar com a Aurora <ArrowRight size={16} strokeWidth={1.7} />
             </a>
           </div>
-          <div className="closing-mark" aria-hidden="true">M</div>
+          <div className="closing-mark" aria-hidden="true">A</div>
           <span className="closing-side-note">CUIDADO EM CADA ESCOLHA</span>
         </section>
 
@@ -421,19 +421,11 @@ function App() {
             <p className="eyebrow"><span className="eyebrow-mark" /> Contato</p>
             <h2>Vamos conversar sobre o que importa <em>para você?</em></h2>
             <p>
-              Conte um pouco sobre o que procura. A Medins está no Instagram para receber sua
-              mensagem e orientar você no próximo passo.
+              Conte um pouco sobre o que procura e receba orientação para encontrar uma proteção
+              adequada ao seu momento.
             </p>
-            <a className="instagram-contact" href={instagramUrl} target="_blank" rel="noreferrer">
-              <span className="instagram-symbol" aria-hidden="true">ig</span>
-              <span>
-                <small>Canal oficial</small>
-                <strong>@medinscorretoradeseguros</strong>
-              </span>
-              <ArrowUpRight size={18} strokeWidth={1.5} />
-            </a>
             <p className="contact-availability">
-              Telefone, WhatsApp, e-mail e endereço não estão informados publicamente no perfil consultado.
+              Atendimento próximo para você, sua família e seu negócio.
             </p>
           </div>
 
@@ -505,8 +497,7 @@ function App() {
                 Preparar mensagem <ArrowRight size={16} strokeWidth={1.7} />
               </button>
               <p className="form-disclaimer">
-                Seus dados não são enviados nem armazenados neste site. Você escolhe se deseja
-                compartilhá-los pelo Instagram.
+                Seus dados não são enviados nem armazenados por este site.
               </p>
             </form>
 
@@ -514,17 +505,15 @@ function App() {
               <div className="prepared-message" aria-live="polite">
                 <div className="prepared-message-heading">
                   <ShieldCheck size={18} strokeWidth={1.5} aria-hidden="true" />
-                  <p>Mensagem pronta para enviar</p>
+                  <p>Prévia da mensagem</p>
                 </div>
                 <textarea aria-label="Mensagem preparada para copiar" readOnly value={preparedMessage} rows={7} />
                 <button className="copy-button" type="button" onClick={copyMessage}>
-                  {copyFeedback.startsWith('Mensagem copiada') ? 'Copiada' : 'Copiar mensagem'}
+                  {copyFeedback.startsWith('Mensagem de demonstração copiada') ? 'Copiada' : 'Copiar mensagem'}
                   <ArrowUpRight size={15} strokeWidth={1.5} />
                 </button>
                 {copyFeedback && <p className="copy-feedback" role="status">{copyFeedback}</p>}
-                <a className="prepared-instagram-link" href={instagramUrl} target="_blank" rel="noreferrer">
-                  Continuar para o Instagram oficial <ArrowUpRight size={14} strokeWidth={1.5} />
-                </a>
+                <p className="demo-note">Esta prévia não é enviada automaticamente.</p>
               </div>
             )}
           </div>
@@ -534,9 +523,8 @@ function App() {
           <div className="section-shell privacy-inner">
             <p className="eyebrow"><span className="eyebrow-mark" /> Privacidade</p>
             <p>
-              As informações preenchidas ficam somente nesta página. Este site não armazena nem
-              transmite seus dados; eles só serão compartilhados se você copiar a mensagem e enviá-la
-              pelo Instagram.
+              As informações preenchidas ficam somente nesta página: o site não armazena nem
+              transmite seus dados.
             </p>
           </div>
         </section>
@@ -545,8 +533,9 @@ function App() {
       <footer className="site-footer">
         <div className="section-shell footer-main">
           <div className="footer-brand">
-            <a className="brand" href="#inicio" aria-label="Medins Corretora de Seguros — voltar ao início">
-              <img src="/medins-logo.jpg" alt="" width="58" height="58" loading="lazy" />
+            <a className="brand" href="#inicio" aria-label="Aurora Seguros — voltar ao início">
+              <span className="brand-symbol" aria-hidden="true"><ShieldCheck size={23} strokeWidth={1.5} /></span>
+              <span className="brand-wordmark">Aurora<small>Corretora de seguros</small></span>
             </a>
             <p>Corretora de Seguros</p>
             <span>Proteção para você e seu patrimônio.</span>
@@ -556,16 +545,14 @@ function App() {
             {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           </div>
           <div className="footer-social">
-            <p className="footer-label">Acompanhe e fale com a Medins</p>
-            <a href={instagramUrl} target="_blank" rel="noreferrer">
-              Instagram <ArrowUpRight size={15} strokeWidth={1.5} />
-            </a>
+            <p className="footer-label">Atendimento</p>
+            <a href="#contato">Solicitar atendimento</a>
             <a href="#privacidade">Política de Privacidade</a>
           </div>
         </div>
         <div className="section-shell footer-bottom">
-          <span>© {copyrightYear} Medins Corretora de Seguros</span>
-          <span>Todos os direitos reservados.</span>
+          <span>© {copyrightYear} Aurora Corretora de Seguros</span>
+          <span>Proteção para o que realmente importa.</span>
         </div>
       </footer>
     </>
